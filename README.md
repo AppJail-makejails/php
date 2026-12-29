@@ -11,7 +11,7 @@ wikipedia.org/wiki/PHP
 ### Create a `Containerfile` in your PHP project
 
 ```dockerfile
-FROM ghcr.io/appjail-makejails/php:15.1-85
+FROM ghcr.io/appjail-makejails/php:15.2-85
 COPY . /myapp
 WORKDIR /myapp
 CMD ["php", "./your-script.php"]
@@ -41,7 +41,7 @@ $ appjail oci run \
     -o ip4_inherit \
     -o fstab="$PWD /myapp" \
     -w /myapp \
-    ghcr.io/appjail-makejails/php:15.1-85 my-php-app \
+    ghcr.io/appjail-makejails/php:15.2-85 my-php-app \
     php your-script.php
 ```
 
@@ -66,40 +66,40 @@ For running this OCI image as an arbitrary user, `-u` flag to `appjail oci run` 
 ```yaml
 build:
   variants:
-    - tag: 15.1-82
+    - tag: 15.2-82
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         PHPVER: "82"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-83
+    - tag: 15.2-83
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         PHPVER: "83"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-84
+    - tag: 15.2-84
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         PHPVER: "84"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-85
+    - tag: 15.2-85
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         PHPVER: "85"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-86
+    - tag: 15.2-86
       containerfile: Containerfile
       aliases: ["latest"]
       default: true
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         PHPVER: "86"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
